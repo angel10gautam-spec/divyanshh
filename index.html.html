@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- 📱 IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+body{
+  margin:0;
+  background:linear-gradient(135deg,#eef6ff,#dbeafe,#e0f2fe);
+  color:#1f2937;
+  font-family:'Comic Sans MS',cursive;
+  text-align:center;
+  overflow:hidden;
+}
+
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:60px 16px 40px;
+  box-sizing:border-box;
+}
+.active{display:block;}
+
+/* ---------- TEXT ---------- */
+h1,h2{
+  margin:12px 0;
+  line-height:1.3;
+}
+
+p{
+  font-size:16px;
+}
+
+/* ---------- BUTTONS ---------- */
+button{
+  padding:14px 26px;
+  font-size:16px;
+  border-radius:30px;
+  border:none;
+  background:#ec4899;
+  color:white;
+  cursor:pointer;
+  margin-top:14px;
+  width:100%;
+  max-width:280px;
+}
+
+/* ---------- RAINBOW ---------- */
+.rainbow{
+  animation:rainbow 1s infinite;
+}
+@keyframes rainbow{
+  0%{color:#fb7185}
+  25%{color:#facc15}
+  50%{color:#4ade80}
+  75%{color:#60a5fa}
+  100%{color:#c084fc}
+}
+
+/* ---------- SCREEN 2 FONT ---------- */
+.babygirl{
+  color:#1e3a8a;
+  text-shadow:0 2px 8px rgba(30,58,138,.25);
+}
+
+/* ---------- IMAGES ---------- */
+.photo{
+  width:90%;
+  max-width:240px;
+  border-radius:24px;
+  border:3px solid white;
+  box-shadow:0 0 30px rgba(59,130,246,.35);
+}
+
+.cake{
+  width:85%;
+  max-width:200px;
+  margin:20px auto;
+}
+
+/* ---------- MESSAGE BOX ---------- */
+.message-box{
+  background:rgba(255,255,255,0.75);
+  color:#1f2937;
+  padding:16px;
+  border-radius:16px;
+  margin:20px auto 0;
+  display:none;
+  max-width:320px;
+  box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+/* ---------- FLOATING ---------- */
+.float{
+  position:absolute;
+  font-size:20px;
+  opacity:.3;
+  animation:floatUp 12s linear;
+}
+@keyframes floatUp{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* ---------- ANGEL ---------- */
+.angel{
+  font-size:38px;
+  color:#1e40af;
+}
+
+/* ---------- MOBILE EXTRA ---------- */
+@media (max-width:480px){
+  h1{font-size:26px;}
+  h2{font-size:22px;}
+  p{font-size:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="happy" src="happy.mp3.mp3"></audio>
+<audio id="fav" src="song.mp3.mp3"></audio>
+<audio id="khat" src="khat.mpeg.mp3"></audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+  <h1 class="rainbow">Happy Birthday Divyansh! 🎂</h1>
+  <button onclick="start()">Tap</button>
+  <p>🎉🎈🎂🥳✨</p>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+  <h1 class="babygirl">Happy Birthday My Babygirl 🐥🎀</h1>
+  <button onclick="go(3)">Let’s Celebrate 🎉</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+  <img src="divyansh.jpg" class="photo">
+
+  <button onclick="playFav()">Tap to play your favourite music 🎶</button>
+  <button onclick="showMsg3()">Tap to see message 💌</button>
+
+  <div id="msg3" class="message-box">
+    You are loved, celebrated, and cherished today and always 💖
+  </div>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="s4">
+  <h2>Happy Birthday Divu 🎂</h2>
+  <img src="cake.jpg" class="cake">
+  <button onclick="go(5)">Next ➡️</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="s5">
+  <h2>One more thing… 💖</h2>
+
+  <button onclick="playKhat()">Tap to play music 🎵</button>
+  <button onclick="showMsg5()">Tap to see message 💌</button>
+
+  <div id="msg5" class="message-box">
+    You make every moment brighter just by being you 💗
+  </div>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen" id="s6">
+  <div class="angel">Best Wishes</div>
+  <p>From Angel 😇💫</p>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+
+  if(n >= 3){
+    happy.pause();
+    happy.currentTime = 0;
+  }
+}
+
+function start(){
+  happy.play();
+  go(2);
+}
+
+function playFav(){
+  fav.currentTime = 0;
+  fav.play();
+}
+
+function showMsg3(){
+  document.getElementById('msg3').style.display='block';
+  setTimeout(()=>go(4),5000);
+}
+
+function playKhat(){
+  fav.pause();
+  khat.currentTime = 0;
+  khat.play();
+}
+
+function showMsg5(){
+  document.getElementById('msg5').style.display='block';
+  setTimeout(()=>go(6),7000);
+}
+
+/* LIGHT FLOATING – MOBILE SAFE */
+setInterval(()=>{
+  const el=document.createElement('div');
+  el.className='float';
+  el.innerText=["✨","💗","🌸","⭐"][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+'vw';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),12000);
+},2000);
+</script>
+
+</body>
+</html>
